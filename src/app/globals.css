@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, ui-serif, serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Fira Code", Consolas, monospace;
+}
+
+@layer base {
+  body {
+    background-color: #0b1d16;
+    color: #f8fafc;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+.festive-pine-backdrop {
+  background-color: #0b1d16;
+  background-image:
+    radial-gradient(ellipse 75% 45% at 50% -10%, rgba(220, 38, 38, 0.22), transparent),
+    radial-gradient(ellipse 55% 40% at 10% 18%, rgba(245, 158, 11, 0.16), transparent),
+    radial-gradient(ellipse 55% 45% at 90% 28%, rgba(220, 38, 38, 0.12), transparent),
+    radial-gradient(ellipse 65% 45% at 50% 100%, rgba(16, 185, 129, 0.12), transparent);
+}
+
+@keyframes fade-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-stagger-in {
+  opacity: 0;
+  animation: fade-slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes status-pulse {
+  0%, 100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-status-pulse {
+  animation: status-pulse 2s ease-in-out infinite;
+}
+
+/* Custom festive gold budget slider */
+input[type="range"].gold-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+}
+
+input[type="range"].gold-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #f59e0b;
+  border: 2px solid #fffbeb;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.65);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].gold-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"].gold-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #f59e0b;
+  border: 2px solid #fffbeb;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.65);
+  cursor: pointer;
+}
