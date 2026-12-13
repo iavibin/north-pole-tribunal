@@ -8,40 +8,110 @@
 
 @layer base {
   body {
-    background-color: #0b1d16;
+    background-color: #071a13;
     color: #f8fafc;
     font-family: var(--font-sans);
     overflow-x: hidden;
   }
 }
 
-.festive-pine-backdrop {
-  background-color: #0b1d16;
-  background-image:
-    radial-gradient(ellipse 75% 45% at 50% -10%, rgba(220, 38, 38, 0.22), transparent),
-    radial-gradient(ellipse 55% 40% at 10% 18%, rgba(245, 158, 11, 0.16), transparent),
-    radial-gradient(ellipse 55% 45% at 90% 28%, rgba(220, 38, 38, 0.12), transparent),
-    radial-gradient(ellipse 65% 45% at 50% 100%, rgba(16, 185, 129, 0.12), transparent);
+.forest-gradient-bg {
+  background: linear-gradient(180deg, #071a13 0%, #0a241b 50%, #0e2e22 100%);
+}
+
+.candy-cane-bar {
+  background: repeating-linear-gradient(
+    -45deg,
+    #dc2626 0px,
+    #dc2626 12px,
+    #ffffff 12px,
+    #ffffff 24px,
+    #15803d 24px,
+    #15803d 36px,
+    #ffffff 36px,
+    #ffffff 48px
+  );
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+.animate-float {
+  will-change: transform;
+  animation: float 3.6s ease-in-out infinite;
+}
+
+@keyframes speak-bounce {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translate3d(0, -4px, 0) rotate(-3deg) scale(1.03);
+  }
+  50% {
+    transform: translate3d(0, 0, 0) rotate(2deg) scale(1.01);
+  }
+  75% {
+    transform: translate3d(0, -3px, 0) rotate(-1.5deg) scale(1.03);
+  }
+}
+
+.animate-speak-bounce {
+  will-change: transform;
+  animation: speak-bounce 1.6s ease-in-out infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.75;
+  }
+  88% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(18px, 105vh, 0);
+    opacity: 0;
+  }
+}
+
+.snow-dot {
+  will-change: transform, opacity;
+  animation: snowfall var(--snow-duration, 12s) linear infinite;
+  animation-delay: var(--snow-delay, 0s);
 }
 
 @keyframes fade-slide-up {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translate3d(0, 14px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .animate-stagger-in {
   opacity: 0;
+  will-change: transform, opacity;
   animation: fade-slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes status-pulse {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0.65;
   }
   50% {
@@ -50,42 +120,6 @@
 }
 
 .animate-status-pulse {
+  will-change: opacity;
   animation: status-pulse 2s ease-in-out infinite;
-}
-
-/* Custom festive gold budget slider */
-input[type="range"].gold-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 8px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.14);
-  outline: none;
-}
-
-input[type="range"].gold-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 9999px;
-  background: #f59e0b;
-  border: 2px solid #fffbeb;
-  box-shadow: 0 0 12px rgba(245, 158, 11, 0.65);
-  cursor: pointer;
-  transition: transform 0.15s ease;
-}
-
-input[type="range"].gold-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.1);
-}
-
-input[type="range"].gold-slider::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
-  border-radius: 9999px;
-  background: #f59e0b;
-  border: 2px solid #fffbeb;
-  box-shadow: 0 0 12px rgba(245, 158, 11, 0.65);
-  cursor: pointer;
 }

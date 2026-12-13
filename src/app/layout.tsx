@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "North Pole Tribunal | Santa's Workshop Gift Finder",
+  title: "North Pole Tribunal",
   description:
-    "Convene Eitri, Algrim, and Malekith before Santa Claus to debate and crown the ultimate personalized gift within your budget.",
+    "Enter who you're shopping for, their interests, and your budget—three elves will debate gift ideas before Santa picks the best match.",
 };
 
 export default function RootLayout({

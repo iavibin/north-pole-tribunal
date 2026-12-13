@@ -31,9 +31,8 @@ export interface SantaVerdict {
   santaQuote: string;
 }
 
-export interface TribunalResponse {
+export interface DeliberationResponse {
   pitches: ElfPitch[];
   debate: DebateTurn[];
   santaVerdict: SantaVerdict;
 }
-
